@@ -10,7 +10,7 @@
 			'subpage-active': isSubpage && isSubpage(route),
 			disabled: disabled,
 		}"
-		class="nav-button border-none text-primary cursor-pointer w-12 rounded-full h-12 flex items-center justify-center text-2xl transition-all bg-transparent hover:bg-button-bg hover:text-contrast"
+		class="nav-button"
 		@click="onClick"
 	>
 		<slot />
@@ -52,42 +52,12 @@ defineOptions({
 })
 </script>
 
-<style lang="scss" scoped>
-.nav-button {
-	position: relative;
-
-	&::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background-color: var(--color-button-bg-selected);
-		border-radius: 50%;
-		opacity: 0;
-		scale: 0.4;
-		z-index: -1;
-		transition:
-			opacity 0.25s var(--ease-out-expo),
-			scale 0.25s var(--ease-out-expo);
-	}
-}
-
-.router-link-active,
-.subpage-active {
-	svg {
-		filter: drop-shadow(0 0 0.5rem black);
-	}
-}
-
-.router-link-active {
-	@apply text-[--color-button-text-selected];
-	&::before {
-		background-color: var(--color-button-bg-selected);
-		scale: 1;
-		opacity: 1;
-	}
-}
-
-.subpage-active {
-	@apply text-contrast bg-button-bg;
-}
+<style scoped>
+.nav-button { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; width:100%; min-height:42px; padding:6px 2px; color:var(--kg-muted,#9ba7ba); border:1px solid transparent; border-radius:14px; cursor:pointer; background:transparent; transition:background .18s, color .18s, transform .18s; }
+.nav-button :deep(svg) { width:21px; height:21px; flex-shrink:0; }
+.nav-button:hover { color:var(--kg-text,#fff); background:#ffffff0b; }
+.nav-button:active { transform:scale(.96); }
+.nav-button.router-link-active, .nav-button.subpage-active { color:var(--kg-accent,#70a7ff); background:linear-gradient(145deg,color-mix(in srgb,var(--kg-accent,#70a7ff) 24%,transparent),#ffffff04); border-color:color-mix(in srgb,var(--kg-accent,#70a7ff) 38%,transparent); box-shadow:inset 0 1px 0 #ffffff28, 0 3px 12px #0002; }
+.nav-button.router-link-active::after { content:''; position:absolute; left:0; top:25%; bottom:25%; width:2px; border-radius:3px; background:var(--kg-accent,#70a7ff); }
+.nav-button:disabled { opacity:.45; cursor:not-allowed; }
 </style>

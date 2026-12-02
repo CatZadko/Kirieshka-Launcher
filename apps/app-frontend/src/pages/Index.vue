@@ -3,14 +3,12 @@ import { PlayIcon, PlusIcon } from '@modrinth/assets'
 import {
 	ContextMenu,
 	defineMessages,
-	injectAuth,
-	injectModrinthClient,
 	injectNotificationManager,
 	useVIntl,
 } from '@modrinth/ui'
-import { useQuery, useQueryClient } from '@tanstack/vue-query'
+import { useQuery } from '@tanstack/vue-query'
 import dayjs from 'dayjs'
-import { computed, inject, ref, watch } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
 import LibrarySection from '@/components/ui/library/index.vue'
@@ -19,7 +17,6 @@ import WelcomeScreen from '@/components/ui/WelcomeScreen.vue'
 import RecentWorldsList from '@/components/ui/world/RecentWorldsList.vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { useHiddenInstances } from '@/features/library/hidden-instances/use-hidden-instances'
-import { prefetchSharedInstanceLibrary } from '@/features/library/shared-instances/queries'
 import { traceStartupStep } from '@/helpers/startup-debug'
 import { instanceListQueryOptions } from '@/pages/instance/query-options'
 import { skipCreateInstanceOnboarding } from '@/platform/app-lib/onboarding-checklist/commands'
@@ -37,9 +34,6 @@ const showCreationModal = inject<() => void>('showCreationModal')
 const pageOptions = ref<InstanceType<typeof ContextMenu>>()
 const appSettings = useAppSettings()
 const { hiddenIds: hiddenInstanceIds } = useHiddenInstances()
-const auth = injectAuth()
-const modrinthClient = injectModrinthClient()
-const queryClient = useQueryClient()
 onBeforeRouteLeave(() => {
 	libraryScrollTop.value = document.querySelector('.app-viewport')?.scrollTop ?? 0
 })
@@ -67,16 +61,6 @@ useRootBreadcrumb({
 	visual: { type: 'icon', component: PlayIcon },
 })
 
-watch(
-	() => (isReady.value && !hasCreatedInstance.value ? auth.user.value?.id : null),
-	(userId) => {
-		if (!userId) return
-		prefetchSharedInstanceLibrary(queryClient, modrinthClient, userId).catch((error) =>
-			console.warn('Failed to prefetch shared instance library:', error),
-		)
-	},
-	{ immediate: true },
-)
 
 function skipWelcomeScreen() {
 	skipCreateInstanceOnboarding().catch(handleError)
@@ -122,7 +106,7 @@ function openPageContextMenu(event: MouseEvent) {
 	<div
 		v-else-if="isReady"
 		data-library-page-background
-		class="flex flex-col gap-3 p-6"
+		class="kg-library-page flex flex-col gap-3 p-6"
 		@contextmenu="openPageContextMenu"
 	>
 		<RecentWorldsList

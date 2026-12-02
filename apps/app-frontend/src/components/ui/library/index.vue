@@ -18,6 +18,7 @@ import { FAVORITES_GROUP_ID } from '@/helpers/instance-groups'
 import type { GameInstance } from '@/helpers/types'
 
 import { libraryScrollTop } from './view-state'
+import { tr } from '@/kirieshka/locale'
 
 const props = defineProps<{
 	instances: GameInstance[]
@@ -251,9 +252,7 @@ watch(selectedLibraryInstances, (selectedInstances) => {
 <template>
 	<InstanceGroupDnd :instances="instances">
 		<section data-library-page-background class="flex flex-col gap-3 pb-16 min-h-[500px]">
-			<h2 class="m-0 text-2xl font-semibold text-contrast">
-				{{ formatMessage(messages.library) }}
-			</h2>
+			<header class="kg-page-heading"><div><span class="kg-eyebrow">KIRIESHKA / JAVA EDITION</span><h1>{{ formatMessage(messages.library) }}</h1><p>{{ tr("Твои сборки и игровые миры", "Your instances and worlds") }}</p></div></header>
 			<LibraryToolbar />
 			<div
 				v-if="libraryGroupsLoaded && isSearching && visibleInstanceGroups.length === 0"

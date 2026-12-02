@@ -356,7 +356,7 @@ impl State {
 
         let presence = Presence::init()?;
 
-        let analytics = app_analytics::init(&pool, settings.telemetry).await;
+        let analytics = None;
 
         tracing::info!("Initializing file watcher");
         let file_watcher = instances::watcher::init_watcher().await?;

@@ -101,3 +101,22 @@ apps/frontend/src/public/robots.txt
 
 packages/tooling-config/script-utils/import-sort.js
 references/
+
+# Kirieshka local build and private data
+**/node_modules/
+/target/
+**/.env
+**/.env.local
+**/.env.*.local
+**/*.log
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/.kirieshka-backup*/
+**/.kirieshka-backups/
+**/.kirieshka-ui-v3-backup/
+**/.kirieshka-modal-v4-backup/
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key

@@ -1,54 +1,44 @@
-<picture>
-	<source media="(prefers-color-scheme: light)" srcset=".github/assets/monorepo_cover_light.png">
-	<img alt="Modrinth Monorepo Cover" src=".github/assets/monorepo_cover.png">
-</picture>
+<p align="center"><img src="apps/app-frontend/src/kirieshka/icon.png" width="104" alt="Kirieshka logo"></p>
+<h1 align="center">Kirieshka Launcher</h1>
+<p align="center">An independent Minecraft launcher based on Modrinth App / Theseus.</p>
 
-![Issues](https://img.shields.io/github/issues-raw/Modrinth/code?color=c78aff&label=issues&style=for-the-badge)
-![Pull Requests](https://img.shields.io/github/issues-pr-raw/Modrinth/code?color=c78aff&label=PRs&style=for-the-badge)
-![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=c78aff&label=contributors&style=for-the-badge)
-![Lines of Code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge?style=flat&logoColor=white&color=c78aff&style=for-the-badge)
-![Commit Activity](https://img.shields.io/github/commit-activity/m/Modrinth/code?color=c78aff&label=commits&style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/Modrinth/code?color=c78aff&label=last%20commit&style=for-the-badge)
+> **Development preview (alpha).** Not an official Modrinth product. No stable installer or independent automatic updater yet.
 
-## Modrinth Monorepo
+## About
 
-Welcome to the Modrinth Monorepo, the primary codebase for the Modrinth website, app, API and documentation. It contains ![Lines of code](https://img.shields.io/endpoint?url=https://loctopus.creeperkatze.dev/github/modrinth/code/badge%3Fformat%3Dhuman&logoColor=white&color=black&label=) lines of code and has ![Contributors](https://img.shields.io/github/contributors/Modrinth/code?color=black&label=) contributors!
+Kirieshka combines the original Theseus runtime with a redesigned Liquid Glass interface, a blue accent, custom backgrounds and a compact sidebar. The project aims to preserve Minecraft installation, instance management, loader support, Java management, account sign-in, content discovery, pack import, downloads and logs while removing advertising, paid hosting promotions, social integration and optional telemetry. These goals are not a guarantee of feature completeness: a full regression and network audit is pending.
 
-If you're not a developer and you've stumbled upon this repository, you can access the web interface on the [Modrinth website](https://modrinth.com) and download the latest release of the app [here](https://modrinth.com/app).
+## Build on Windows
 
-## Development
+Prerequisites: Git, Node.js and the pnpm version specified in `package.json`, Rust (repository toolchain), JDK 21, Visual Studio C++ Build Tools, Windows SDK and WebView2.
 
-This repository contains several projects. For detailed development information, please refer to their respective guides:
+```powershell
+pnpm.cmd install --frozen-lockfile
+```
 
-| Project       | Directory              | Guide                                                     |
-| ------------- | ---------------------- | --------------------------------------------------------- |
-| Website       | `apps/frontend`        | [Guide](https://docs.modrinth.com/contributing/knossos/)  |
-| App           | `apps/app`             | [Guide](https://docs.modrinth.com/contributing/theseus/)  |
-| API           | `apps/labrinth`        | [Guide](https://docs.modrinth.com/contributing/labrinth/) |
-| Documentation | `apps/docs`            | [Guide](https://docs.modrinth.com/contributing/docs/)     |
+Configure authorized development environment variables following the [upstream development guide](https://docs.modrinth.com/contributing/theseus/). Do not commit local `.env` files or authentication tokens. A separate OAuth registration may be required.
 
-Shared libraries live in `packages/`.
+```powershell
+$env:CARGO_TARGET_DIR = "$env:USERPROFILE\kt"
+pnpm.cmd --filter=@modrinth/app exec tauri dev --features export-app-events --no-watch
+```
 
-## Contributing
+Build a standalone release executable (no installer):
 
-We welcome contributions! Before submitting any contributions, please read our [contributing guidelines](https://docs.modrinth.com/contributing/getting-started/).
+```powershell
+pnpm.cmd --filter=@modrinth/app exec tauri build --no-bundle
+```
 
-If you plan to fork this repository for your own purposes, please review our [copying guidelines](COPYING.md).
+## Project structure
 
-## Sponsors
+- `apps/app-frontend` — Vue / TypeScript desktop interface.
+- `apps/app` — Rust / Tauri desktop integration.
+- `packages/app-lib` — Theseus game runtime.
+- `packages/ui` — shared Vue components.
+- `KIRIESHKA_UPSTREAM.txt` — exact upstream base commit.
 
-[![CI powered by Namespace](https://namespace.so/oss/badge.svg)](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth)
+## Status and attribution
 
-Thanks to [Namespace](https://namespace.so/github-actions/?utm_source=oss&utm_campaign=modrinth) for sponsoring Modrinth's CI.
+Kirieshka is an experimental independent fork of [modrinth/code](https://github.com/modrinth/code), not affiliated with or endorsed by Modrinth. See `DEVELOPMENT_STATUS.md` for current limitations and `README.upstream.md` for original repository information. Upstream CI workflows are disabled in this publication copy pending independent review.
 
-## Security
-
-If you discover a security vulnerability within our codebase, please follow our [responsible disclosure guidelines](https://modrinth.com/legal/security).
-
-## Support
-
-If you need help with the Modrinth web interface or app, please visit our [support page](https://support.modrinth.com). For general inquiries, you can also join our [Discord server](https://discord.modrinth.com).
-
-## License
-
-All packages in this repository are licensed under their respective licenses. See the [copying guidelines](COPYING.md) for details, including restrictions on Modrinth branding.
+Modrinth App is GPL-3.0-only. This monorepo contains components under other applicable licenses; consult the original `COPYING.md` and each package's license files. Original copyright notices and license files are retained. The Kirieshka modifications to GPL-covered components are distributed under their applicable GPL terms. Modrinth branding rights are not granted by the source code license. Remaining upstream branding and asset use require review before distributing a release.

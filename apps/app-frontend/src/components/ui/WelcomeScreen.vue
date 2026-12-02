@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { CircleSlashIcon, ImportIcon, PlusIcon } from '@modrinth/assets'
-import { Button, defineMessages, IntlFormatted, SplitButton, useVIntl } from '@modrinth/ui'
-import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
+import { ImportIcon, PlusIcon, CompassIcon } from '@modrinth/assets'
+import { inject, onMounted, onUnmounted, ref } from 'vue'
 
-import modrinthSocialIcon from '../../assets/welcome/modrinth-social-icon.png'
+import logo from '@/kirieshka/icon.png'
+import { tr } from '@/kirieshka/locale'
 
 const showCreationModal = inject<() => void>('showCreationModal')
 const showImportModal = inject<() => void>('showImportModal')
@@ -12,53 +12,8 @@ const emit = defineEmits<{
 	skip: []
 }>()
 
-const { formatMessage } = useVIntl()
-
-const messages = defineMessages({
-	welcomeTitle: {
-		id: 'app.welcome-screen.title',
-		defaultMessage: 'Welcome to Modrinth',
-	},
-	welcomeDescription: {
-		id: 'app.welcome-screen.description',
-		defaultMessage: 'Ready to start playing?',
-	},
-	createInstance: {
-		id: 'app.welcome-screen.create-instance',
-		defaultMessage: 'Create an instance',
-	},
-	moreOptions: {
-		id: 'app.welcome-screen.more-options',
-		defaultMessage: 'More options',
-	},
-	skip: {
-		id: 'app.welcome-screen.skip',
-		defaultMessage: 'Skip',
-	},
-	quickCreateHint: {
-		id: 'app.welcome-screen.quick-create-hint',
-		defaultMessage: 'Press <shortcut>N</shortcut> to quick create an instance',
-	},
-	importPrompt: {
-		id: 'app.welcome-screen.import-prompt',
-		defaultMessage: 'Escaping another launcher?',
-	},
-	importFromLauncher: {
-		id: 'app.welcome-screen.import-from-launcher',
-		defaultMessage: 'Import from launcher',
-	},
-})
-
 const offline = ref(!navigator.onLine)
 
-const createOptions = computed(() => [
-	{
-		id: 'skip',
-		label: formatMessage(messages.skip),
-		icon: CircleSlashIcon,
-		action: () => emit('skip'),
-	},
-])
 
 function handleOffline() {
 	offline.value = true
@@ -100,78 +55,18 @@ onUnmounted(() => {
 	window.removeEventListener('keydown', handleQuickCreate)
 })
 </script>
-
 <template>
-	<div class="flex flex-col min-h-full px-6 pb-6 pt-16">
-		<div class="relative flex grow items-center justify-center">
-			<div class="relative isolate flex flex-col items-center gap-6">
-				<div
-					class="dot-pattern pointer-events-none absolute left-1/2 -top-52 -z-10 h-[29.875rem] w-[min(25.9375rem,80vw)] -translate-x-1/2 rounded-2xl [@media(max-height:700px)]:h-[23rem]"
-					aria-hidden="true"
-				/>
-				<div class="size-[6.25rem]">
-					<img :src="modrinthSocialIcon" alt="" class="pointer-events-none size-full" />
-				</div>
-				<div class="flex flex-col items-center gap-2">
-					<h1 class="m-0 flex items-center gap-2 text-2xl font-semibold leading-8 text-contrast">
-						{{ formatMessage(messages.welcomeTitle) }}
-					</h1>
-					<p class="m-0 text-center text-base leading-6 text-primary">
-						{{ formatMessage(messages.welcomeDescription) }}
-					</p>
-				</div>
-				<div class="flex w-72 flex-col items-center gap-4">
-					<SplitButton
-						type="colored"
-						color="brand"
-						size="lg"
-						class="!shadow-none"
-						:options="createOptions"
-						:menu-label="formatMessage(messages.moreOptions)"
-						:primary-disabled="offline"
-						@click="showCreationModal?.()"
-					>
-						<PlusIcon />
-						{{ formatMessage(messages.createInstance) }}
-					</SplitButton>
-					<span class="flex items-center gap-1 text-sm leading-5 text-secondary">
-						<IntlFormatted :message-id="messages.quickCreateHint">
-							<template #shortcut="{ children }">
-								<kbd
-									class="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-solid border-surface-5 bg-button-bg px-1 text-xs font-normal leading-4 text-primary"
-								>
-									<component :is="() => children" />
-								</kbd>
-							</template>
-						</IntlFormatted>
-					</span>
-				</div>
-			</div>
-		</div>
-		<div
-			class="flex flex-col h-max items-center justify-end gap-4 text-sm leading-5 text-secondary"
-		>
-			<span class="whitespace-nowrap">{{ formatMessage(messages.importPrompt) }}</span>
-			<Button size="lg" class="!font-medium" :disabled="offline" @click="showImportModal?.()">
-				<ImportIcon />
-				{{ formatMessage(messages.importFromLauncher) }}
-			</Button>
-		</div>
-	</div>
+  <main class="kg-welcome">
+    <section class="kg-welcome-hero kg-glass">
+      <div class="kg-welcome-copy">
+        <span class="kg-eyebrow">KIRIESHKA LAUNCHER / JAVA EDITION</span>
+        <h1>{{ tr('Твой Minecraft.','Your Minecraft.') }}<br/><span>{{ tr('Твои правила.','Your rules.') }}</span></h1>
+        <p>{{ tr('Создай свою сборку или перенеси существующую. Все моды, миры и настройки — в одном месте.','Create an instance or import an existing one. Your mods, worlds and settings in one place.') }}</p>
+        <div class="kg-control-row"><button class="kg-control kg-primary" type="button" :disabled="offline" @click="showCreationModal?.()"><PlusIcon />{{ tr('Создать сборку','Create instance') }}</button><button class="kg-control" type="button" :disabled="offline" @click="showImportModal?.()"><ImportIcon />{{ tr('Импортировать','Import') }}</button></div>
+        <div class="kg-welcome-hint"><kbd>N</kbd> {{ tr('Быстрое создание сборки','Quick create') }}</div>
+      </div>
+      <div class="kg-welcome-art" aria-hidden="true"><div class="kg-orbit kg-orbit-a"></div><div class="kg-orbit kg-orbit-b"></div><img :src="logo" alt=""/></div>
+    </section>
+    <div class="kg-welcome-bottom"><RouterLink to="/browse/modpack" class="kg-glass kg-welcome-link"><CompassIcon /><div><strong>{{ tr('Найти сборку','Explore modpacks') }}</strong><span>{{ tr('Открыть каталог Modrinth','Browse the Modrinth catalog') }}</span></div><span aria-hidden="true">↗</span></RouterLink><button class="kg-control kg-skip" type="button" @click="emit('skip')">{{ tr('Перейти в библиотеку','Go to library') }} →</button></div>
+  </main>
 </template>
-
-<style scoped>
-.dot-pattern {
-	background-image: radial-gradient(
-		circle,
-		color-mix(in srgb, var(--color-text-primary) 25%, transparent) 0.5px,
-		transparent 0.75px
-	);
-	background-size: 0.5625rem 0.5625rem;
-	opacity: 0.8;
-	-webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
-	mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-}
-</style>

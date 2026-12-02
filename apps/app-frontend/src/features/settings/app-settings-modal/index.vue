@@ -1,13 +1,12 @@
 <script setup lang="ts">
+import kirieshkaLogo from '@/kirieshka/icon.png'
 import {
 	CodeIcon,
 	CoffeeIcon,
 	EyeOffIcon,
 	GaugeIcon,
-	HeartHandshakeIcon,
 	LanguagesIcon,
 	LightBulbIcon,
-	ModrinthIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -35,7 +34,6 @@ import { computed, ref } from 'vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import PrivacySettings from '@/features/settings/account/privacy-settings.vue'
 import ProfileSettings from '@/features/settings/account/profile-settings.vue'
-import SocialSettings from '@/features/settings/account/social-settings.vue'
 import AppearanceSettings from '@/features/settings/display/appearance-settings.vue'
 import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
 import FeatureFlagSettings from '@/features/settings/display/feature-flag-settings.vue'
@@ -137,12 +135,7 @@ const tabs = [
 		icon: UserIcon,
 		content: ProfileSettings,
 	},
-	{
-		name: commonSettingsMessages.social,
-		category: tabCategories.account,
-		icon: HeartHandshakeIcon,
-		content: SocialSettings,
-	},
+	
 	{
 		name: defineMessage({
 			id: 'app.settings.tabs.privacy',
@@ -321,10 +314,6 @@ const messages = defineMessages({
 		id: 'app.settings.downloading',
 		defaultMessage: 'Downloading v{version}',
 	},
-	appVersion: {
-		id: 'app.settings.app-version',
-		defaultMessage: 'Modrinth App {version}',
-	},
 	macos: {
 		id: 'app.settings.operating-system.macos',
 		defaultMessage: 'macOS',
@@ -363,11 +352,12 @@ const messages = defineMessages({
 						}"
 						@click="devModeCount"
 					>
-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
+						<img :src="kirieshkaLogo" alt="" class="w-6 h-6" />
 					</button>
 					<div v-if="appInfo" class="max-w-[200px]">
 						<p class="m-0">
-							{{ formatMessage(messages.appVersion, { version: appInfo.version }) }}
+							Kirieshka Launcher {{ appInfo.version }}
+							<small class="block">Independent fork of Modrinth App</small>
 						</p>
 						<p class="m-0">
 							<span v-if="appInfo.osPlatform === 'macos'">{{ formatMessage(messages.macos) }}</span>

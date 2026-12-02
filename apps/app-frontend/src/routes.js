@@ -13,6 +13,7 @@ export default new createRouter({
 				manualScroll: true,
 			},
 		},
+		{ path: '/appearance', name: 'KirieshkaAppearance', component: () => import('@/kirieshka/KirieshkaAppearance.vue') },
 		{
 			path: '/hosting/manage/',
 			name: 'Servers',

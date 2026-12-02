@@ -18,10 +18,8 @@ import {
 	OWNED_SHARED_INSTANCES_FILTER,
 } from '@/features/library/library-instance'
 import type { UninstalledSharedInstance } from '@/features/library/shared-instances/types'
-import { useSharedInstanceLibrarySync } from '@/features/library/shared-instances/use-shared-instance-library-sync'
 import { useSharedInstanceMenu } from '@/features/library/shared-instances/use-shared-instance-menu'
 import { useSharedInstanceOwners } from '@/features/library/shared-instances/use-shared-instance-owners'
-import { useUninstalledSharedInstances } from '@/features/library/shared-instances/use-uninstalled-shared-instances'
 import { get_project_v3_many } from '@/helpers/cache.js'
 import { toError } from '@/helpers/errors'
 import {
@@ -109,9 +107,7 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 	const { formatMessage } = useVIntl()
 	const route = useRoute()
 	const router = useRouter()
-	const uninstalledSharedInstanceState = useUninstalledSharedInstances(instances)
-	const uninstalledSharedInstances = uninstalledSharedInstanceState.sharedInstances
-	useSharedInstanceLibrarySync(uninstalledSharedInstanceState)
+	const uninstalledSharedInstances = ref<UninstalledSharedInstance[]>([])
 	const { hiddenIds: hiddenInstanceIds } = useHiddenInstances()
 	const { getInstanceOptions } = useInstanceMenu()
 	const { getSharedInstanceOptions } = useSharedInstanceMenu()

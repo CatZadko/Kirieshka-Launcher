@@ -27,7 +27,7 @@ function openNewGroup() {
 </script>
 
 <template>
-	<div class="flex flex-col gap-2">
+	<div class="kg-library-toolbar kg-glass flex flex-col gap-2">
 		<div class="flex flex-wrap gap-2">
 			<Input
 				v-model="search"
